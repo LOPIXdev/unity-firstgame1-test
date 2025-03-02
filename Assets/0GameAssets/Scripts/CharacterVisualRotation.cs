@@ -2,8 +2,9 @@ using UnityEngine;
 
 public class CharacterVisualRotation : MonoBehaviour
 {
-    [SerializeField] private Transform _visualTransform; // Karakterin görsel kýsmý (Model)
-    [SerializeField] private float _rotationSpeed = 10f; // Dönüþ hýzýný belirler
+    [SerializeField] private Transform _visualTransform;  // Karakterin Modeli
+    [SerializeField] private Transform _characterRoot;   // Karakterin Ana Boþ Nesnesi
+    [SerializeField] private float _rotationSpeed = 10f;
 
     private void Update()
     {
@@ -12,10 +13,10 @@ public class CharacterVisualRotation : MonoBehaviour
 
         if (horizontalInput != 0 || verticalInput != 0)
         {
-            // Yön vektörünü belirle
+            // Hareket yönünü belirle (Z ekseni ileriye bakýyor)
             Vector3 moveDirection = new Vector3(horizontalInput, 0f, verticalInput).normalized;
 
-            // Modelin olduðu yerde dönmesini saðla
+            // **Sadece Modeli (Visual) Döndür, Root'u Deðil!**
             Quaternion targetRotation = Quaternion.LookRotation(moveDirection);
             _visualTransform.rotation = Quaternion.Slerp(_visualTransform.rotation, targetRotation, Time.deltaTime * _rotationSpeed);
         }
