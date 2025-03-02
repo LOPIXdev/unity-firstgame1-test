@@ -633,7 +633,7 @@ MeshCollider:
   m_ProvidesContacts: 0
   m_Enabled: 1
   serializedVersion: 5
-  m_Convex: 1
+  m_Convex: 0
   m_CookingOptions: 30
   m_Mesh: {fileID: -2432090755550338912, guid: f2c241997896fbf4c82059b4f2c83cd8, type: 3}
 --- !u!1 &1833290357
@@ -888,10 +888,15 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   _orientationTransform: {fileID: 1833290358}
   _movementSpeed: 30
+  _movementKey: 101
   _jumpKey: 32
   _jumpForce: 5
   _jumpCoolDown: 0.7
   _canJumping: 1
+  _slideKey: 113
+  _slideMultiplier: 2
+  _groundDrag: 5
+  _slideDrag: 2
   _playerHeigh: 1
   _groundLayer:
     serializedVersion: 2
