@@ -1,43 +1,18 @@
 using UnityEngine;
+using Unity.Cinemachine;
 
-public class CameraController : MonoBehaviour
+public class FixedRotationCamera : MonoBehaviour
 {
-    [Header("Player Settings")]
-    [SerializeField] private Transform player;  // Karakterin transform'u
-    [SerializeField] private float rotationSpeed = 10f; // Kameranýn dönüþ hýzý
-    [SerializeField] private Vector3 offset = new Vector3(0f, 5f, -10f); // Kameranýn karaktere olan mesafesi
+    private CinemachineCamera vcam;
+    public Vector3 fixedRotation = new Vector3(10, 0, 0);  // Sabit rotasyon ayarla (10 derece yukarý bakýyor)
 
-    private float yaw = 0f; // Kameranýn yatay dönüþü (yaw)
-
-    private void Update()
+    void Start()
     {
-        // Yön tuþlarýndan alýnan inputlarý
-        float horizontalInput = Input.GetAxis("Horizontal");  // A ve D tuþlarý
-        float verticalInput = Input.GetAxis("Vertical");      // W ve S tuþlarý
+        vcam = GetComponent<CinemachineCamera>();
 
-        // Kameranýn etrafýnda döndürülmesini saðla
-        yaw += horizontalInput * rotationSpeed * Time.deltaTime;
-
-        // Kamera dönüþünü sabitlemek
-        if (verticalInput != 0)
+        if (vcam != null)
         {
-            // Eðer ileri veya geri hareket ediliyorsa, kamerayý döndürme
-            // sadece yatayda dönme iþlemi yapýlacak.
+            vcam.transform.rotation = Quaternion.Euler(fixedRotation);
         }
-    }
-
-    private void LateUpdate()
-    {
-        // Kameranýn karakteri takip etmesini saðla
-        FollowPlayer();
-    }
-
-    private void FollowPlayer()
-    {
-        // Kameranýn, karakterin etrafýnda dönmesi
-        transform.position = player.position + offset;
-
-        // Kamera, karakterin bulunduðu yöne doðru bakacak þekilde döndürülür
-        transform.rotation = Quaternion.Euler(0f, yaw, 0f);
     }
 }

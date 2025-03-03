@@ -1,6 +1,7 @@
 using System.Runtime.InteropServices;
 using UnityEditor.Experimental.GraphView;
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.UIElements;
 
 public class PlayerController : MonoBehaviour
@@ -45,7 +46,8 @@ public class PlayerController : MonoBehaviour
 
     private void FixedUpdate()
     {
-        SetPlayerMovement(); 
+        SetPlayerMovement();
+
     }
 
 
